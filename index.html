@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZUZU | Birthday Celebration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <main class="container">
+
+        <section id="welcome" class="screen">
+            <div class="tag">✦ A SPECIAL DAY ✦</div>
+
+            <h1>Hey, <span>ZUZU!</span></h1>
+
+            <p class="subtitle">
+                Something special has been created just for you.
+            </p>
+
+            <div class="gift">🎁</div>
+
+            <button onclick="startCelebration()">
+                UNLOCK YOUR SURPRISE ✨
+            </button>
+
+            <p class="small-text">A little surprise, made with code.</p>
+        </section>
+
+        <section id="celebration" class="screen hidden">
+            <div class="tag">✦ TODAY IS ALL ABOUT YOU ✦</div>
+
+            <h1 class="birthday-title">
+                HAPPY BIRTHDAY
+                <span>ZUZU!</span>
+            </h1>
+
+            <div class="cake">🎂</div>
+
+            <h2>Another year, another adventure!</h2>
+
+            <p class="message">
+                May your life be filled with happiness,
+                beautiful memories, endless opportunities
+                and countless reasons to smile.
+            </p>
+
+            <div class="wish-card">
+                <p>💫 A LITTLE WISH FOR YOU 💫</p>
+                <h3>Keep shining. Keep dreaming. Keep being YOU!</h3>
+            </div>
+
+            <button onclick="showFinalMessage()">
+                ONE LAST SURPRISE 💌
+            </button>
+        </section>
+
+        <section id="final" class="screen hidden">
+            <div class="tag">✦ MESSAGE UNLOCKED ✦</div>
+
+            <div class="gift">💝</div>
+
+            <h1>Dear <span>ZUZU</span>,</h1>
+
+            <p class="message">
+                This little website was made with HTML,
+                CSS, JavaScript and a lot of birthday spirit!
+            </p>
+
+            <h2>You're officially upgraded to a new level! 🚀</h2>
+
+            <div class="code-message">
+                STATUS: AWESOME<br>
+                VERSION: NEW YEAR<br>
+                HAPPINESS: UNLIMITED<br>
+                ERROR: NO BAD VIBES FOUND!
+            </div>
+
+            <p class="footer">Made with ♥ and a little bit of code.</p>
+        </section>
+
+    </main>
+
+    <div id="confetti"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,49 +1,59 @@
 
-function startCelebration() {
+// CINEMATIC STAR ANIMATION
 
-    document.getElementById("welcome").classList.add("hidden");
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
 
-    document.getElementById("celebration").classList.remove("hidden");
+let stars = [];
 
-    launchConfetti();
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  stars = Array.from({ length: 140 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    radius: Math.random() * 1.5 + 0.3,
+    alpha: Math.random(),
+    speed: Math.random() * 0.015 + 0.003
+  }));
 }
 
-function showFinalMessage() {
+function animateStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    document.getElementById("celebration").classList.add("hidden");
+  stars.forEach(star => {
+    star.alpha += star.speed;
 
-    document.getElementById("final").classList.remove("hidden");
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
 
-    launchConfetti();
+    ctx.fillStyle =
+      `rgba(224,183,255,${0.25 + Math.abs(Math.sin(star.alpha)) * 0.75})`;
+
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animateStars);
 }
 
-function launchConfetti() {
+resizeCanvas();
+animateStars();
 
-    const colors = [
-        "#ff5caa",
-        "#b995ff",
-        "#ffd166",
-        "#7df9ff",
-        "#9df5c2"
-    ];
+window.addEventListener("resize", resizeCanvas);
 
-    for (let i = 0; i < 100; i++) {
 
-        const piece = document.createElement("div");
+// DISCOVER SURPRISE BUTTON
 
-        piece.classList.add("confetti-piece");
+document.getElementById("discoverBtn").addEventListener("click", () => {
+  document.getElementById("message").scrollIntoView({
+    behavior: "smooth"
+  });
+});
 
-        piece.style.left = Math.random() * 100 + "vw";
 
-        piece.style.backgroundColor =
-            colors[Math.floor(Math.random() * colors.length)];
+// FINAL BIRTHDAY SURPRISE
 
-        piece.style.animationDelay = Math.random() * 2 + "s";
-
-        document.getElementById("confetti").appendChild(piece);
-
-        setTimeout(() => {
-            piece.remove();
-        }, 6000);
-    }
-}
+document.getElementById("wishBtn").addEventListener("click", () => {
+  alert("Happy Birthday ZUZU! 💜✨\n\nMay all your beautiful dreams come true!");
+});

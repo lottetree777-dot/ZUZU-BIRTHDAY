@@ -1,76 +1,134 @@
-
+```javascript
+// ===================================
 // CINEMATIC STAR ANIMATION
+// ===================================
 
 const canvas = document.getElementById("stars");
-const ctx = canvas.getContext("2d");
 
-let stars = [];
+if (canvas) {
+    const ctx = canvas.getContext("2d");
 
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+    let stars = [];
 
-  stars = Array.from({ length: 140 }, () => ({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    radius: Math.random() * 1.5 + 0.3,
-    alpha: Math.random(),
-    speed: Math.random() * 0.015 + 0.003
-  }));
-}
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
 
-function animateStars() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  stars.forEach(star => {
-    star.alpha += star.speed;
-
-    ctx.beginPath();
-    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-
-    ctx.fillStyle =
-      `rgba(224,183,255,${0.25 + Math.abs(Math.sin(star.alpha)) * 0.75})`;
-
-    ctx.fill();
-  });
-
-  requestAnimationFrame(animateStars);
-}
-
-resizeCanvas();
-animateStars();
-
-window.addEventListener("resize", resizeCanvas);
-
-
-// DISCOVER SURPRISE BUTTON
-
-document.getElementById("discoverBtn").addEventListener("click", () => {
-  document.getElementById("message").scrollIntoView({
-    behavior: "smooth"
-  });
-});
-
-
-// FINAL BIRTHDAY SURPRISE
-
-document.getElementById("wishBtn").addEventListener("click", () => {
-  alert("Happy Birthday ZUZU! 💜✨\n\nMay all your beautiful dreams come true!");
-});
-
-// SCROLL REVEAL ANIMATION
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-      observer.unobserve(entry.target);
+        stars = Array.from({ length: 140 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 1.5 + 0.3,
+            alpha: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.015 + 0.003
+        }));
     }
-  });
-}, {
-  threshold: 0.15
+
+    function animateStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        stars.forEach(star => {
+            star.alpha += star.speed;
+
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+
+            ctx.fillStyle =
+                `rgba(224,183,255,${0.25 + Math.abs(Math.sin(star.alpha)) * 0.75})`;
+
+            ctx.fill();
+        });
+
+        requestAnimationFrame(animateStars);
+    }
+
+    resizeCanvas();
+    animateStars();
+
+    window.addEventListener("resize", resizeCanvas);
+}
+
+
+// ===================================
+// SMOOTH NAVIGATION
+// ===================================
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+    link.addEventListener("click", function(event) {
+
+        const target = document.querySelector(
+            this.getAttribute("href")
+        );
+
+        if (target) {
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+    });
+
 });
 
-document.querySelectorAll(".section, .photo").forEach(element => {
-  observer.observe(element);
+
+// ===================================
+// SCROLL REVEAL ANIMATION
+// ===================================
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("show");
+    });
+
+}
+
+
+// ===================================
+// IMAGE LOADING CHECK
+// ===================================
+
+document.querySelectorAll(".gallery-item img").forEach(img => {
+
+    img.addEventListener("error", () => {
+        console.error("Image not found:", img.src);
+    });
+
 });
+
+
+// ===================================
+// BIRTHDAY CONSOLE MESSAGE
+// ===================================
+
+console.log("Happy Birthday ZUZU! 💜✨");
+```

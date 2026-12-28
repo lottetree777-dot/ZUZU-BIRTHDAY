@@ -57,3 +57,20 @@ document.getElementById("discoverBtn").addEventListener("click", () => {
 document.getElementById("wishBtn").addEventListener("click", () => {
   alert("Happy Birthday ZUZU! 💜✨\n\nMay all your beautiful dreams come true!");
 });
+
+// SCROLL REVEAL ANIMATION
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+document.querySelectorAll(".section, .photo").forEach(element => {
+  observer.observe(element);
+});

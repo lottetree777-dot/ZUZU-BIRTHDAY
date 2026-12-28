@@ -192,3 +192,77 @@ footer {
     letter-spacing: 4px;
   }
 }
+
+/* CINEMATIC SCROLL ANIMATIONS */
+
+.section {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HEADING GLOW */
+
+.section h2 {
+  text-shadow: 0 0 20px #bd75ff55;
+  transition: text-shadow .5s ease;
+}
+
+.section h2:hover {
+  text-shadow: 0 0 35px #c58bfa;
+}
+
+/* PHOTO REVEAL */
+
+.photo {
+  opacity: 0;
+  transform: translateY(35px) scale(.96);
+  transition: opacity .9s ease, transform .9s ease, box-shadow .5s ease;
+}
+
+.photo.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* BUTTON GLOW */
+
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+/* HERO EFFECT */
+
+.hero h1 {
+  animation: cinematicEntry 2s ease both;
+}
+
+@keyframes cinematicEntry {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+    filter: blur(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

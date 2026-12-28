@@ -1,263 +1,119 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday ZUZU</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
- background:#080610;
- color:white;
- font-family:'Montserrat',sans-serif;
- overflow-x:hidden;
-}
-
-canvas{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- pointer-events:none;
- z-index:0;
-}
-
-.hero{
- min-height:100vh;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- text-align:center;
- padding:30px;
- position:relative;
- z-index:1;
- background:radial-gradient(ellipse at center,#28143c 0%,#100b1d 45%,#080610 100%);
-}
-
-.tag{
- letter-spacing:7px;
- font-size:11px;
- color:#d8a8ff;
- margin-bottom:25px;
- animation:fade 2s both;
-}
-
-h1{
- font-family:'Cormorant Garamond',serif;
- font-size:clamp(65px,13vw,130px);
- font-weight:500;
- line-height:.95;
- background:linear-gradient(120deg,#fff,#d8a8ff,#f5c5e7);
- background-clip:text;
- -webkit-background-clip:text;
- color:transparent;
- text-shadow:0 0 45px #b66bff33;
- animation:appear 2s both;
-}
-
-.subtitle{
- margin-top:28px;
- color:#d8c6e9;
- letter-spacing:3px;
- font-size:12px;
-}
-
-button{
- margin-top:40px;
- padding:16px 35px;
- border:1px solid #c58bfa;
- border-radius:40px;
- color:white;
- background:transparent;
- letter-spacing:2px;
- cursor:pointer;
- transition:.4s;
-}
-
-button:hover{
- background:#a44ee9;
- box-shadow:0 0 30px #a44ee9;
-}
-
-.section{
- position:relative;
- z-index:1;
- padding:100px 20px;
- text-align:center;
-}
-
-.section h2{
- font-family:'Cormorant Garamond',serif;
- font-size:55px;
- color:#e2b9ff;
- margin-bottom:25px;
-}
-
-.message{
- max-width:650px;
- margin:auto;
- line-height:2;
- color:#d6c8df;
- font-size:15px;
-}
-
-.gallery{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:22px;
- max-width:1000px;
- margin:45px auto;
-}
-
-.photo{
- border:1px solid #704a85;
- border-radius:12px;
- overflow:hidden;
- background:#171020;
- transition:.4s;
-}
-
-.photo:hover{
- transform:translateY(-8px);
- box-shadow:0 10px 35px #9d4bd555;
-}
-
-.photo img{
- width:100%;
- height:300px;
- object-fit:cover;
- display:block;
-}
-
-.final{
- background:radial-gradient(ellipse,#251039,#080610 70%);
-}
-
-footer{
- position:relative;
- z-index:1;
- text-align:center;
- padding:35px;
- color:#927aa5;
- font-size:11px;
- letter-spacing:3px;
-}
-
-@keyframes appear{
- from{opacity:0;transform:translateY(35px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-@keyframes fade{
- from{opacity:0}
- to{opacity:1}
-}
-
-@media(max-width:600px){
- .section{padding:75px 20px}
- .section h2{font-size:43px}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ZUZU ❤️</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<canvas id="stars"></canvas>
+    <!-- HERO SECTION -->
+    <section class="hero reveal">
+        <div class="hero-content">
+            <p class="subtitle">A SPECIAL DAY FOR SOMEONE SPECIAL</p>
+            <h1>Happy Birthday <span>ZUZU</span> ❤️</h1>
+            <p class="hero-text">
+                Today is all about you, your happiness,
+                and the beautiful memories we share.
+            </p>
+            <a href="#memories" class="btn">Explore Your Memories ✨</a>
+        </div>
+    </section>
 
-<section class="hero">
- <div class="tag">A SPECIAL DAY • A SPECIAL SOUL</div>
- <h1>Happy<br>Birthday<br>ZUZU</h1>
- <p class="subtitle">TONIGHT IS ALL ABOUT YOU ✦</p>
- <button onclick="document.getElementById('message').scrollIntoView({behavior:'smooth'})">
- DISCOVER YOUR SURPRISE
- </button>
-</section>
 
-<section class="section" id="message">
- <h2>A Little Note For You</h2>
- <p class="message">
- Today is more than just a date on the calendar.
- It's a celebration of you, your beautiful journey,
- and all the wonderful moments waiting ahead.
- May your days be filled with happiness,
- unforgettable memories and endless reasons to smile.
- <br><br>
- You deserve a world full of magic.
- Happy Birthday, ZUZU! 💜
- </p>
-</section>
+    <!-- MESSAGE SECTION -->
+    <section class="message reveal">
+        <h2>A Little Message For You 💌</h2>
 
-<section class="section">
- <h2>Beautiful Memories</h2>
- <p class="message">Every picture holds a little piece of a beautiful story.</p>
+        <p>
+            Some people make ordinary days feel extraordinary.
+            You are one of those special people.
+            May your life always be filled with happiness,
+            laughter, beautiful moments and endless blessings.
+        </p>
 
- <div class="gallery">
+        <h3>Stay Happy, ZUZU! ❤️</h3>
+    </section>
 
-  <div class="photo">
-   <img src="images/WhatsApp%20Image%202026-12-28%20at%2011.48.34%20AM.jpeg" alt="ZUZU memory">
-  </div>
 
-  <!-- Add more photos here -->
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section reveal" id="memories">
 
- </div>
-</section>
+        <h2>Our Beautiful Memories 📸</h2>
 
-<section class="section final">
- <h2>Make A Wish ✨</h2>
- <p class="message">
- May this new chapter be your most beautiful one yet.
- Keep shining, keep dreaming, and keep being YOU.
- <br><br>
- With lots of love,
- <br>
- Someone who wanted to make your day special.
- </p>
- <button onclick="alert('Happy Birthday ZUZU! 💜✨')">
- ONE LAST SURPRISE
- </button>
-</section>
+        <p class="section-description">
+            Every picture holds a little piece of happiness.
+        </p>
 
-<footer>MADE WITH LOVE • FOR ZUZU</footer>
+        <div class="gallery">
 
-<script>
-const canvas=document.getElementById('stars');
-const ctx=canvas.getContext('2d');
-let stars=[];
+            <div class="gallery-item reveal">
+                <img src="images/WhatsApp%20Image%202026-12-28%20at%2011.48.34%20AM.jpeg"
+                     alt="ZUZU memory">
+            </div>
 
-function resize(){
- canvas.width=window.innerWidth;
- canvas.height=window.innerHeight;
- stars=Array.from({length:110},()=>({
-  x:Math.random()*canvas.width,
-  y:Math.random()*canvas.height,
-  r:Math.random()*1.5+.3,
-  a:Math.random(),
-  speed:Math.random()*.012+.003
- }));
-}
+            <div class="gallery-item reveal">
+                <img src="images/WhatsApp%20Image%202026-12-28%20at%2012.36.16%20PM%20(1).jpeg"
+                     alt="ZUZU memory">
+            </div>
 
-function draw(){
- ctx.clearRect(0,0,canvas.width,canvas.height);
- stars.forEach(s=>{
-  s.a+=s.speed;
-  ctx.beginPath();
-  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-  ctx.fillStyle=`rgba(224,183,255,${.3+Math.abs(Math.sin(s.a))*.7})`;
-  ctx.fill();
- });
- requestAnimationFrame(draw);
-}
+            <div class="gallery-item reveal">
+                <img src="images/WhatsApp%20Image%202026-12-28%20at%2012.36.16%20PM.jpeg"
+                     alt="ZUZU memory">
+            </div>
 
-window.addEventListener('resize',resize);
-resize();
-draw();
-</script>
+            <div class="gallery-item reveal">
+                <img src="images/WhatsApp%20Image%202026-12-28%20at%2012.36.17%20PM.jpeg"
+                     alt="ZUZU memory">
+            </div>
+
+            <div class="gallery-item reveal">
+                <img src="images/WhatsApp%20Image%202026-12-28%20at%2012.36.19%20PM.jpeg"
+                     alt="ZUZU memory">
+            </div>
+
+            <div class="gallery-item reveal">
+                <img src="images/WhatsApp%20Image%202026-12-28%20at%2012.36.20%20PM%20(1).jpeg"
+                     alt="ZUZU memory">
+            </div>
+
+            <div class="gallery-item reveal">
+                <img src="images/WhatsApp%20Image%202026-12-28%20at%2012.36.20%20PM.jpeg"
+                     alt="ZUZU memory">
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FINAL SECTION -->
+    <section class="final-section reveal">
+
+        <h2>Make Every Moment Beautiful ✨</h2>
+
+        <p>
+            Here's to another year of smiles,
+            unforgettable memories and wonderful adventures.
+        </p>
+
+        <h1>Happy Birthday ZUZU! ❤️</h1>
+
+        <div class="hearts">💕 🎂 💖</div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        Made with ❤️ for ZUZU
+    </footer>
+
+
+    <script src="script.js"></script>
 
 </body>
 </html>
+```
